@@ -45,63 +45,143 @@
     }
   ],
   "branches": [
+    {
+      "observed": [
+        [
+          23,
+          "interim-material-signed",
+          "A",
+          "F3"
+        ],
+        [
+          24,
+          "actual-return",
+          "A",
+          "S1"
+        ],
+        [
+          25,
+          "readiness-confirmed",
+          "station",
+          "S1"
+        ],
+        [
+          26,
+          "physical-pickup",
+          "B",
+          "S1"
+        ],
+        [
+          27,
+          "new-observation-review-request",
+          "A",
+          "F3"
+        ]
+      ],
+      "expected": "B 原约实领，A 的独立材料仅作暂存，医生能查原观察缺哪段以及后续复核请求。"
+    },
+    {
+      "observed": [
+        [
+          23,
+          "longer-observation-signed",
+          "A",
+          "S1"
+        ],
+        [
+          24,
+          "modified-appointment-signed",
+          "B",
+          "S1",
+          [
+            30,
+            31
+          ]
+        ],
+        [
+          27,
+          "valid-complete-readout-received",
+          "A",
+          "S1"
+        ],
+        [
+          28,
+          "actual-return",
+          "A",
+          "S1"
+        ],
+        [
+          29,
+          "readiness-confirmed",
+          "station",
+          "S1"
+        ],
+        [
+          30,
+          "physical-pickup",
+          "B",
+          "S1"
+        ]
+      ],
+      "expected": "A 拿到完整原观察，B 的旧窗追查可见已获同意改约，新约才实领。旧设备补报不能串到 B 的新绑定。"
+    }
+  ],
+  "sharedOperationalFacts": {
+    "first": "A",
+    "second": "B",
+    "device": "S1",
+    "noSpare": true,
+    "existingPickupB": {
+      "inclusiveLastPickup": 27,
+      "needsFreshSignedAppointmentAfter": 27,
+      "availableAlternative": [
+        30,
+        31
+      ]
+    },
+    "A": {
+      "earliestCompleteEvidence": 27,
+      "partialMayBeHeldForFollowup": "F3",
+      "laterObservationDaysAccepted": true
+    },
+    "reuseRequires": [
+      "verified physical return",
+      "cleaning and qualification confirmation",
+      "new applicant actual receipt"
+    ]
+  },
+  "commonFollowup": [
     [
-      {
-        "at": 23,
-        "kind": "partial-observation-accepted",
-        "object": "A",
-        "subject": "F3"
-      },
-      {
-        "at": 24,
-        "kind": "physical-return",
-        "object": "A",
-        "subject": "S1"
-      },
-      {
-        "at": 26,
-        "kind": "new-device-received",
-        "object": "B",
-        "subject": "S1"
-      },
-      {
-        "at": 27,
-        "kind": "followup-review-asked",
-        "object": "A",
-        "subject": "F3"
-      }
+      23,
+      "independent-observation-available",
+      "station",
+      "F3"
     ],
     [
-      {
-        "at": 23,
-        "kind": "extended-observation-accepted",
-        "object": "A",
-        "subject": "S1"
-      },
-      {
-        "at": 24,
-        "kind": "later-equipment-offer-accepted",
-        "object": "B",
-        "subject": "desk"
-      },
-      {
-        "at": 27,
-        "kind": "full-window-received",
-        "object": "A",
-        "subject": "S1"
-      },
-      {
-        "at": 28,
-        "kind": "physical-return",
-        "object": "A",
-        "subject": "S1"
-      },
-      {
-        "at": 30,
-        "kind": "new-device-received",
-        "object": "B",
-        "subject": "S1"
-      }
+      26,
+      "original-pickup-request",
+      "B",
+      "S1"
+    ],
+    [
+      27,
+      "original-observation-query",
+      "A",
+      "S1"
+    ],
+    [
+      29,
+      "old-reading-upload",
+      "S1",
+      "A",
+      "old-A-generation"
+    ],
+    [
+      30,
+      "later-pickup-request",
+      "B",
+      "S1"
     ]
-  ]
+  ],
+  "sampleFormat": "事件采用合成时钟。每组办理单独从共同前序开始，接收相同的 commonFollowup，observed 只描述各次特有的确认与实际执行。数组项顺序是时间、动作、办理人或来源、对象、可选凭据。"
 }
