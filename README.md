@@ -6,6 +6,14 @@
 
 运行 `npm test` 检查资料契约，运行 `npm run check` 可单独校验示例场景。项目没有第三方运行依赖。
 
+## 观察交接服务
+
+`src/handover/` 在契约校验之上实现设备回收的接入与观察交接办理：设备领还、观察资料接收、医生复核证据台账，以及零依赖 HTTP 接入层。服务只处理合成观察记录，不含医学阈值或治疗建议。
+
+- `npm run handover`：回放 `handover-scenario.json` 两个分支，核对两位用户分别拿到什么观察依据、原预约如何接续、新预约能否实领，并校验重绑三步、代际路由与预约不变量（共 37 项断言）。
+- `node src/handover/server.mjs`：启动本地 HTTP 服务，可实际提交替用申请、人工复核与事后补报。
+- 详见 [`docs/handover-service.md`](docs/handover-service.md)。
+
 ## 补充合成办理示例
 
 handover-scenario.json 提供两个共享 before 的合成回放，branches 每次单独使用。kind 对应值班岗或设备实际来件，时间以同一演练时钟记录。设备换发和资料接收分别按现场凭据办理。新的借用人不会收到旧用户的观测；医生接收的独立资料只按其适用窗口处理，不能当作完整新一轮观察。

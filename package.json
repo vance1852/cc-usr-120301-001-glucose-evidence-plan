@@ -8,6 +8,7 @@
   },
   "scripts": {
     "check": "node src/check-scenario.mjs fixtures/scenario.json",
+    "handover": "node src/handover/run-handover.mjs",
     "test": "node --test"
   }
 }
