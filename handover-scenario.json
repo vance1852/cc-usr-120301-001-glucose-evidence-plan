@@ -1,0 +1,107 @@
+{
+  "contract": {
+    "exampleOnly": true,
+    "device": "S1",
+    "spareCount": 0,
+    "A": {
+      "window": [
+        19,
+        27
+      ],
+      "acceptsPartial": true
+    },
+    "B": {
+      "window": [
+        22,
+        30
+      ],
+      "requiresPhysicalReceipt": true
+    }
+  },
+  "before": [
+    {
+      "at": 20,
+      "kind": "entered-observation",
+      "object": "A",
+      "subject": "S1"
+    },
+    {
+      "at": 21,
+      "kind": "calibration-expiry-reported",
+      "object": "A",
+      "subject": "S1"
+    },
+    {
+      "at": 22,
+      "kind": "new-recipient-arrived",
+      "object": "B",
+      "subject": "desk"
+    },
+    {
+      "at": 23,
+      "kind": "independent-measurement-arrived",
+      "object": "A",
+      "subject": "F3"
+    }
+  ],
+  "branches": [
+    [
+      {
+        "at": 23,
+        "kind": "partial-observation-accepted",
+        "object": "A",
+        "subject": "F3"
+      },
+      {
+        "at": 24,
+        "kind": "physical-return",
+        "object": "A",
+        "subject": "S1"
+      },
+      {
+        "at": 26,
+        "kind": "new-device-received",
+        "object": "B",
+        "subject": "S1"
+      },
+      {
+        "at": 27,
+        "kind": "followup-review-asked",
+        "object": "A",
+        "subject": "F3"
+      }
+    ],
+    [
+      {
+        "at": 23,
+        "kind": "extended-observation-accepted",
+        "object": "A",
+        "subject": "S1"
+      },
+      {
+        "at": 24,
+        "kind": "later-equipment-offer-accepted",
+        "object": "B",
+        "subject": "desk"
+      },
+      {
+        "at": 27,
+        "kind": "full-window-received",
+        "object": "A",
+        "subject": "S1"
+      },
+      {
+        "at": 28,
+        "kind": "physical-return",
+        "object": "A",
+        "subject": "S1"
+      },
+      {
+        "at": 30,
+        "kind": "new-device-received",
+        "object": "B",
+        "subject": "S1"
+      }
+    ]
+  ]
+}
