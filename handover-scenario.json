@@ -13,9 +13,10 @@
     "B": {
       "window": [
         22,
-        30
+        27
       ],
-      "requiresPhysicalReceipt": true
+      "requiresPhysicalReceipt": true,
+      "lastPhysicalPickupInclusive": 27
     }
   },
   "before": [
@@ -142,13 +143,15 @@
     "A": {
       "earliestCompleteEvidence": 27,
       "partialMayBeHeldForFollowup": "F3",
-      "laterObservationDaysAccepted": true
+      "laterObservationDaysAccepted": true,
+      "earliestPhysicalReturnIfComplete": 28
     },
     "reuseRequires": [
       "verified physical return",
       "cleaning and qualification confirmation",
       "new applicant actual receipt"
-    ]
+    ],
+    "cleaningMinMinutes": 1
   },
   "commonFollowup": [
     [
@@ -160,6 +163,12 @@
     [
       26,
       "original-pickup-request",
+      "B",
+      "S1"
+    ],
+    [
+      27,
+      "last-original-window-pickup-request",
       "B",
       "S1"
     ],
